@@ -2,10 +2,14 @@
 
 Official signed release archives, checksums (`SHA256SUMS`), and GitHub Action distribution repository for **Corvint**.
 
-## Licensing
+## Commercial Licensing
 
-- Installer wrappers, GitHub Action metadata, and distribution scripts in this repository are licensed under the **Apache License, Version 2.0** ([LICENSE](LICENSE)).
-- The prebuilt `corvint` binaries and release archives hosted in GitHub Releases are governed by the **Beamfall Proprietary License** (`LICENSE` and `LICENSING.md` bundled inside each release archive).
+- **Corvint Binaries (Proprietary / Commercial)**:
+  - **Free Tier (Binary-Only)**: Unmodified official `corvint` binaries may be used free of charge for individual non-commercial personal, academic, or public open-source development, and for up to a **30-day commercial evaluation** solely to evaluate Corvint for purchase.
+  - **Paid Commercial License Required**: Ongoing internal business use, multi-developer team use on private or revenue-generating repositories, and automated execution in commercial CI/CD or merge-gate pipelines require an active paid **Commercial Subscription or Enterprise License Agreement** from **Russell Lewis / Beamfall**.
+  - Hosted/managed SaaS resale, competing commercial redistribution, and reverse-engineering are prohibited. See `LICENSE` and `LICENSING.md` bundled inside each release archive for complete terms.
+- **Distribution Scripts & GitHub Action (`Apache-2.0`)**:
+  - Installer wrappers, GitHub Action metadata, and distribution scripts in this repository are licensed under the **Apache License, Version 2.0** ([LICENSE](LICENSE)).
 
 ## Open-Source Companion Repositories
 
