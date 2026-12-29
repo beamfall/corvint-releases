@@ -1,24 +1,29 @@
-# Corvint Releases
+# Corvint Cloud Action & Thin Local Shim
 
-Official signed release archives, checksums (`SHA256SUMS`), and GitHub Action distribution repository for **Corvint**.
+**Zero-Binary Distribution for Corvint**: run selective test planning, `flows gaps`, `impact`, and Read-Absence Certification in GitHub Actions and local developer workflows **without downloading or exposing the proprietary Corvint executable**.
 
-## Commercial Licensing
+## 1. Turn Corvint On via GitHub App + OIDC Action (`Apache-2.0`)
 
-- **Corvint Binaries (Proprietary / Commercial)**:
-  - **Free Tier (Binary-Only)**: Unmodified official `corvint` binaries may be used free of charge for individual non-commercial personal, academic, or public open-source development, and for up to a **30-day commercial evaluation** solely to evaluate Corvint for purchase.
-  - **Paid Commercial License Required**: Ongoing internal business use, multi-developer team use on private or revenue-generating repositories, and automated execution in commercial CI/CD or merge-gate pipelines require an active paid **Commercial Subscription or Enterprise License Agreement** from **Russell Lewis / Beamfall**.
-  - Hosted/managed SaaS resale, competing commercial redistribution, and reverse-engineering are prohibited. See `LICENSE` and `LICENSING.md` bundled inside each release archive for complete terms.
-- **Distribution Scripts & GitHub Action (`Apache-2.0`)**:
-  - Installer wrappers, GitHub Action metadata, and distribution scripts in this repository are licensed under the **Apache License, Version 2.0** ([LICENSE](LICENSE)).
+Install the **Corvint GitHub App** on your repositories and add the thin OIDC workflow step:
 
-## Open-Source Companion Repositories
+```yaml
+permissions:
+  contents: read
+  id-token: write
 
-- **Agent Plugins** (Claude Code, Codex, OpenCode, Pi): [`beamfall/corvint-agents`](https://github.com/beamfall/corvint-agents) (`Apache-2.0`)
-- **7-Runner 1.0 Qualification Proofs**:
-  - [`beamfall/corvint-qual-go`](https://github.com/beamfall/corvint-qual-go)
-  - [`beamfall/corvint-qual-vitest`](https://github.com/beamfall/corvint-qual-vitest)
-  - [`beamfall/corvint-qual-jest`](https://github.com/beamfall/corvint-qual-jest)
-  - [`beamfall/corvint-qual-playwright`](https://github.com/beamfall/corvint-qual-playwright)
-  - [`beamfall/corvint-qual-pytest`](https://github.com/beamfall/corvint-qual-pytest)
-  - [`beamfall/corvint-qual-rspec`](https://github.com/beamfall/corvint-qual-rspec)
-  - [`beamfall/corvint-qual-minitest`](https://github.com/beamfall/corvint-qual-minitest)
+steps:
+  - uses: actions/checkout@v4
+  - uses: beamfall/corvint-releases@main
+    with:
+      run-selected: "true"
+```
+
+## 2. Local Authoring (`flows.json`, `appmap.json`, `affected`) via `corvint-remote`
+
+Developers iterate locally on uncommitted `flows.json`, `appmap.json`, or source edits using [`scripts/corvint-remote.sh`](scripts/corvint-remote.sh), which sends only uncommitted dirty-file overlays (`< 20 KB`) to `POST https://api.corvint.com/v1/workspace/overlay` and receives the narrowed test plan or `flows gaps` report.
+
+## 3. Commercial Licensing
+
+- **Free Tier**: Public open-source repositories (unlimited) and solo developers (1 active committer on personal private repos), plus a 30-day commercial evaluation.
+- **Paid Commercial Subscription / Enterprise License Required**: Multi-developer private/commercial org repositories (`>= 2` active committers), commercial CI/CD test-skipping pipelines, and signed Ed25519 Read-Absence Certificates.
+- **Open-Source Clients (`Apache-2.0`)**: `action.yml`, `scripts/corvint-plan.sh`, and `scripts/corvint-remote.sh` in this repository are licensed under [LICENSE](LICENSE).
